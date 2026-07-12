@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------- */
+/* Garden design tokens                                             */
+/* ---------------------------------------------------------------- */
+@theme {
+  /* paper + ink */
+  --color-cream: #fffbf2;
+  --color-cream-deep: #fff3da;
+  --color-ink: #2e2a1e;
+
+  /* leafy green */
+  --color-leaf: #4c9a5b;
+  --color-leaf-dark: #2f6b3c;
+  --color-leaf-light: #bfe8c9;
+
+  /* sunny yellow */
+  --color-sun: #ffc94d;
+  --color-sun-dark: #e8a624;
+  --color-sun-light: #ffecb0;
+
+  /* berry pink */
+  --color-berry: #e8577a;
+  --color-berry-dark: #c23f5f;
+  --color-berry-light: #fbd6df;
+
+  /* sky blue */
+  --color-sky: #8fd3e8;
+  --color-sky-dark: #4fa6c2;
+  --color-sky-light: #e2f6fa;
+
+  /* bark brown */
+  --color-bark: #8b5a3c;
+  --color-bark-dark: #5e3b24;
+
+  /* type */
+  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* motion */
+  --animate-sway: sway 4.5s ease-in-out infinite;
+  --animate-sway-slow: sway 6.5s ease-in-out infinite;
+  --animate-sway-fast: sway 3.4s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 3.5s ease-in-out infinite;
+  --animate-leaf-spin: leafSpin 2.8s ease-in-out infinite;
+
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes glow {
+    0%,
+    100% {
+      filter: drop-shadow(0 0 8px rgb(255 201 77 / 0.45));
+    }
+    50% {
+      filter: drop-shadow(0 0 26px rgb(255 201 77 / 0.85));
+    }
+  }
+
+  @keyframes leafSpin {
+    0%,
+    100% {
+      transform: rotate(-8deg);
+    }
+    50% {
+      transform: rotate(14deg);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Base                                                              */
+/* ---------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-sun-light);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-berry);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Trees sway from the base, not the center */
+.tree-sway {
+  transform-origin: 50% 100%;
+}
+
+/* Respect people who'd rather the garden hold still */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

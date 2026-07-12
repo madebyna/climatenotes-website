@@ -1,0 +1,5 @@
+export { LeafIcon } from './LeafIcon'
+export { SunIcon } from './SunIcon'
+export { RoundTree } from './RoundTree'
+export { PineTree } from './PineTree'
+export { BushyTree } from './BushyTree'
